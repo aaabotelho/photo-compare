@@ -1,12 +1,12 @@
 import { t } from '../lib/i18n';
-import type { Draft } from '../App';
+import type { Draft, Store } from '../App';
 import { dueText, everyText, nextDue, showDay } from '../lib/dates';
 import type { Photo, Topic } from '../lib/types';
 import { BlobImage, Header } from '../ui';
 import { ImportButton } from './ImportButton';
 import { Reminder } from './Reminder';
 
-export function TopicPage({ topic, photos, onDraft }: { topic: Topic; photos: Photo[]; onDraft: (d: Draft) => void }) {
+export function TopicPage({ store, topic, photos, onDraft }: { store: Store; topic: Topic; photos: Photo[]; onDraft: (d: Draft) => void }) {
   const due = nextDue(topic, photos);
   const state = dueText(due);
 
@@ -40,7 +40,7 @@ export function TopicPage({ topic, photos, onDraft }: { topic: Topic; photos: Ph
         </ul>
       )}
 
-      <Reminder topic={topic} due={due} />
+      <Reminder store={store} topic={topic} due={due} />
     </>
   );
 }

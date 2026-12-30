@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { addInterval, dueText, nextDue } from '../src/lib/dates';
-import { calendarFile, calendarRoute, firstReminder, googleCalendarLink, repeatRule } from '../src/lib/reminder';
+import { firstReminder, googleCalendarLink, repeatRule } from '../src/lib/reminder';
+import { plan } from '../src/lib/notify';
 import { makeBackup, readBackup } from '../src/lib/backup';
 import { exifDay } from '../src/lib/photo';
 import { pickLanguage, setLanguage, t } from '../src/lib/i18n';
@@ -57,30 +58,31 @@ describe('reminders', () => {
     expect(repeatRule(topic, '2026-12-30')).toBe('FREQ=WEEKLY;INTERVAL=2');
     expect(repeatRule({ ...topic, every: 1, unit: 'month' }, '2026-12-30')).toBe('FREQ=MONTHLY;INTERVAL=1;BYMONTHDAY=28,29,30;BYSETPOS=-1');
   });
-  it('makes a calendar file and a Google link', () => {
-    const ics = calendarFile(topic, '2026-12-30', 'https://example.com/');
-    expect(ics).toContain('DTSTART:20261230T100000\r\n');
-    expect(ics).toContain('DTEND:20261230T101000\r\n');
-    expect(ics).toContain('SUMMARY:Take a photo: Monstera\\, big');
-    expect(new URL(googleCalendarLink(topic, '2026-12-30', '')).searchParams.get('recur')).toBe('RRULE:FREQ=WEEKLY;INTERVAL=2');
+  it('makes a Google Calendar link that repeats', () => {
+    const link = new URL(googleCalendarLink(topic, '2026-12-30', '')).searchParams;
+    expect(link.get('recur')).toBe('RRULE:FREQ=WEEKLY;INTERVAL=2');
+    expect(link.get('dates')).toBe('20261230T100000/20261230T101000');
   });
 });
 
-describe('calendar file route', () => {
-  const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 Version/26.0 Mobile/15E148 Safari/604.1';
-  const at = (userAgent: string, more = {}) => calendarRoute({ userAgent, touchPoints: 5, installed: false, inFrame: false, ...more });
-  it('depends on the phone and on how the app was opened', () => {
-    expect(at(iphone)).toBe('preview');
-    expect(at(iphone, { installed: true })).toBe('share');
-    expect(at(iphone.replace('Version/26.0', 'CriOS/140.0'))).toBe('share');
-    expect(at(iphone, { inFrame: true })).toBe('download');
-    expect(at('Mozilla/5.0 (Linux; Android 16) Chrome/140.0 Mobile', { installed: true })).toBe('download');
+describe('notifications', () => {
+  const at = (s: string) => new Date(s).getTime();
+  const days = (list: ReturnType<typeof plan>) => list.slice(0, 3).map((p) => new Date(p.at).toLocaleString('sv'));
+  it('are only for topics that asked for them', () => expect(plan([topic], [photo])).toEqual([]));
+  it('start on the day a photo is due, and repeat until one is taken', () => {
+    const on = { ...topic, remind: true };
+    expect(days(plan([on], [photo], at('2026-12-20T12:00:00')))).toEqual(['2026-12-30 10:00:00', '2027-01-13 10:00:00', '2027-01-27 10:00:00']);
+    expect(days(plan([on], [photo], at('2026-12-30T10:00:00')))[0]).toBe('2027-01-13 10:00:00');
+  });
+  it('keep the day of the month after a short month', () => {
+    const monthly = { ...topic, remind: true, every: 1, unit: 'month' as const };
+    expect(days(plan([monthly], [{ ...photo, takenOn: '2026-12-31' }], at('2027-01-01T00:00:00')))).toEqual(['2027-01-31 10:00:00', '2027-02-28 10:00:00', '2027-03-31 10:00:00']);
   });
 });
 
 describe('backup', () => {
   it('gives back the same topics and photos', async () => {
-    const back = await readBackup(await makeBackup([topic], [photo]));
+    const back = await readBackup(await makeBackup([{ ...topic, remind: true }], [photo]));
     expect(back.topics).toEqual([topic]);
     expect(back.photos[0]).toMatchObject({ id: 'p1', takenOn: '2026-12-16', note: 'new leaf' });
     expect(await back.photos[0].blob.text()).toBe('abc');

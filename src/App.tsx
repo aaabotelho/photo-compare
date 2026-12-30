@@ -1,4 +1,5 @@
 import { language, t } from './lib/i18n';
+import { syncReminders } from './lib/notify';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { loadAll, write } from './lib/db';
 import { sortPhotos } from './lib/dates';
@@ -64,6 +65,24 @@ export function App() {
     });
   }, []);
 
+  // After every change, and when the phone is back online, the reminders are worked out again
+  useEffect(() => {
+    if (!data) return;
+    const sync = () => void syncReminders(data.topics, data.photos);
+    sync();
+    addEventListener('online', sync);
+    return () => removeEventListener('online', sync);
+  }, [data, lang]);
+
+  // A notification was tapped while the app was open
+  useEffect(() => {
+    const open = (e: MessageEvent) => {
+      if (typeof e.data?.open === 'string') location.hash = e.data.open;
+    };
+    navigator.serviceWorker?.addEventListener('message', open);
+    return () => navigator.serviceWorker?.removeEventListener('message', open);
+  }, []);
+
   const save = useCallback<Store['save']>(async (change) => {
     try {
       await write(change);
@@ -114,7 +133,7 @@ export function App() {
     if (sub === 'camera') return <Camera store={store} topic={topic} photos={photos} onDraft={setDraft} />;
     if (sub === 'compare') return <Compare topic={topic} photos={photos} />;
     if (photo) return <PhotoForm key={photo.id} store={store} photo={photo} onClose={() => go(`t--${topic.id}`)} />;
-    return <TopicPage topic={topic} photos={photos} onDraft={setDraft} />;
+    return <TopicPage store={store} topic={topic} photos={photos} onDraft={setDraft} />;
   };
 
   return (

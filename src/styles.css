@@ -102,3 +102,4 @@ small { display: block; color: var(--quiet); font-size: 14px; }
 form, .stack, .camera, .align, .compare { grid-template-columns: minmax(0, 1fr); }
 .align .row { flex-wrap: wrap; }
 .align .row button { flex: 1 1 auto; width: auto; }
+.on { color: var(--green); font-weight: 600; }

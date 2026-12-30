@@ -40,3 +40,38 @@ self.addEventListener('fetch', (event) => {
   }
   event.respondWith(caches.match(request, { ignoreVary: true }).then((saved) => saved ?? fetch(request)));
 });
+
+// ---- Notifications ----
+// The message from the server is empty of meaning. What to show was saved on this phone by src/lib/notify.ts.
+
+self.addEventListener('push', (event) => event.waitUntil(showReminders()));
+
+async function showReminders() {
+  const cache = await caches.open('reminders');
+  const read = async (name) => (await cache.match(name))?.json().catch(() => undefined);
+  const { planned = [], texts = {} } = (await read('./reminders.json')) ?? {};
+  const shownUntil = (await read('./shown.json')) ?? 0;
+  const now = Date.now() + 60_000; // a message may arrive a little early
+  const due = new Map(planned.filter((p) => p.at > shownUntil && p.at <= now).map((p) => [p.topicId, p]));
+  await cache.put('./shown.json', Response.json(now));
+
+  const options = { lang: texts.lang, icon: './icon-192.png' };
+  // Phones stop delivering if a message shows nothing, so there is always one
+  if (due.size === 0) return self.registration.showNotification('Photo Compare', { ...options, body: texts.other, tag: 'other' });
+  await Promise.all(
+    [...due.values()].map((p) => self.registration.showNotification(p.title, { ...options, body: texts.body, tag: p.topicId, data: { hash: `#t--${p.topicId}` } })),
+  );
+}
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const hash = event.notification.data?.hash ?? '#home';
+  event.waitUntil(
+    (async () => {
+      const [open] = await self.clients.matchAll({ type: 'window' });
+      if (!open) return self.clients.openWindow(`./${hash}`);
+      open.postMessage({ open: hash });
+      await open.focus();
+    })(),
+  );
+});

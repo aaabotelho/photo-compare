@@ -19,7 +19,7 @@ export function TopicForm({ store, topic, onDraft }: { store: Store; topic?: Top
     if (!name.trim()) return setError(t('nameFirst')), null;
     if (!Number.isInteger(n) || n < 1 || n > 365) return setError(t('wholeNumber')), null;
     const ok = await store.save({
-      topics: [{ id, name: name.trim(), every: n, unit, time: time || '10:00', ghost: topic?.ghost ?? 'last', createdAt: topic?.createdAt ?? Date.now() }],
+      topics: [{ id, name: name.trim(), every: n, unit, time: time || '10:00', ghost: topic?.ghost ?? 'last', remind: topic?.remind, createdAt: topic?.createdAt ?? Date.now() }],
     });
     return ok ? id : null;
   };

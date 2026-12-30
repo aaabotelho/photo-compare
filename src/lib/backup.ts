@@ -4,7 +4,7 @@ import type { Photo, Topic } from './types';
 /** A normal .zip: data.json plus the photos as .jpg files, so it is useful even without this app */
 export async function makeBackup(topics: Topic[], photos: Photo[]): Promise<Blob> {
   const files: Zippable = {
-    'data.json': strToU8(JSON.stringify({ version: 1, topics, photos: photos.map(({ blob: _blob, ...rest }) => rest) }, null, 2)),
+    'data.json': strToU8(JSON.stringify({ version: 1, topics: topics.map(({ remind: _remind, ...rest }) => rest), photos: photos.map(({ blob: _blob, ...rest }) => rest) }, null, 2)),
   };
   for (const p of photos) files[`photos/${p.id}.jpg`] = [new Uint8Array(await p.blob.arrayBuffer()), { level: 0 }];
   const bytes = await new Promise<Uint8Array>((ok, no) => zip(files, (e, data) => (e ? no(e) : ok(data))));

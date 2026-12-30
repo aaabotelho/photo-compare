@@ -11,6 +11,8 @@ export interface Topic {
   time: string;
   /** Which photo the camera shows faintly on top of the live picture */
   ghost: Ghost;
+  /** Send a notification when a photo is due. Belongs to this device, so it is left out of backups. */
+  remind?: boolean;
   createdAt: number;
 }
 

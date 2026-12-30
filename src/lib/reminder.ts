@@ -29,31 +29,6 @@ function endOf(day: string, time: string) {
   return stamp(toDay(d), `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`);
 }
 
-export function calendarFile(topic: Topic, start: string, appUrl: string): string {
-  const esc = (s: string) => s.replace(/[\\;,]/g, '\\$&').replace(/\r?\n/g, '\\n');
-  return [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//photo-compare//EN',
-    'BEGIN:VEVENT',
-    `UID:${topic.id}@photo-compare`,
-    `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`,
-    `DTSTART:${stamp(start, topic.time)}`,
-    `DTEND:${endOf(start, topic.time)}`,
-    `RRULE:${repeatRule(topic, start)}`,
-    `SUMMARY:${esc(t('eventTitle', { name: topic.name }))}`,
-    `DESCRIPTION:${esc(appUrl)}`,
-    'BEGIN:VALARM',
-    'ACTION:DISPLAY',
-    `DESCRIPTION:${esc(t('eventTitle', { name: topic.name }))}`,
-    'TRIGGER:PT0M',
-    'END:VALARM',
-    'END:VEVENT',
-    'END:VCALENDAR',
-    '',
-  ].join('\r\n');
-}
-
 export const googleCalendarLink = (topic: Topic, start: string, appUrl: string) =>
   `https://calendar.google.com/calendar/render?${new URLSearchParams({
     action: 'TEMPLATE',
@@ -63,21 +38,3 @@ export const googleCalendarLink = (topic: Topic, start: string, appUrl: string) 
     details: appUrl,
     ctz: Intl.DateTimeFormat().resolvedOptions().timeZone,
   })}`;
-
-export type CalendarRoute = 'preview' | 'share' | 'download';
-
-/**
- * iPhones only sometimes open a calendar file made inside a web app, so the way depends on where it runs:
- * - preview: a Safari tab shows the event itself, with "Add All"
- * - share: the installed app and other iPhone browsers open the share sheet
- * - download: everything else
- */
-export function calendarRoute(env: { userAgent: string; touchPoints: number; installed: boolean; inFrame: boolean }): CalendarRoute {
-  if (!isApple(env.userAgent, env.touchPoints) || env.inFrame) return 'download';
-  const otherBrowser = /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|DuckDuckGo|GSA\//.test(env.userAgent);
-  return env.installed || otherBrowser ? 'share' : 'preview';
-}
-
-/** iPhone or iPad (an iPad says it is a Mac, but has a touch screen) */
-export const isApple = (userAgent: string, touchPoints: number) =>
-  /iPhone|iPad|iPod/.test(userAgent) || (/Macintosh/.test(userAgent) && touchPoints > 1);
