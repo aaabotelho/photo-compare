@@ -40,7 +40,8 @@ label, legend { font-weight: 600; font-size: 15px; }
 label { display: grid; gap: 6px; min-width: 0; }
 fieldset { border: 0; padding: 0; margin: 0; }
 legend { padding: 0; margin-bottom: 6px; }
-input, select { font: inherit; font-weight: 400; min-height: 48px; width: 100%; min-width: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); }
+/* 16px or more: an iPhone zooms the whole page in when you tap a smaller field */
+input, select { font: inherit; font-size: 16px; font-weight: 400; min-height: 48px; width: 100%; min-width: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); }
 input[type='range'] { padding: 0; border: 0; background: none; accent-color: var(--green); min-height: 32px; }
 input[type='date'], input[type='time'] { appearance: none; -webkit-appearance: none; }
 .short { width: 84px; flex: none; }
