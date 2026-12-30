@@ -13,6 +13,8 @@ export interface Topic {
   ghost: Ghost;
   /** Send a notification when a photo is due. Belongs to this device, so it is left out of backups. */
   remind?: boolean;
+  /** Done: kept with its photos, without due dates or notifications */
+  finished?: boolean;
   createdAt: number;
 }
 

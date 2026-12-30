@@ -11,6 +11,7 @@ import { TopicPage } from './screens/TopicPage';
 import { Align } from './screens/Align';
 import { Camera } from './screens/Camera';
 import { Compare } from './screens/Compare';
+import { Play } from './screens/Play';
 import { PhotoForm } from './screens/PhotoForm';
 
 export interface Draft {
@@ -28,7 +29,7 @@ export interface Store {
   save: (change: Parameters<typeof write>[0]) => Promise<boolean>;
 }
 
-/** Addresses: #home  #settings  #new  #t--ID  #t--ID--edit  #t--ID--camera  #t--ID--compare  #t--ID--p--PHOTO */
+/** Addresses: #home  #settings  #new  #t--ID  #t--ID--edit  #t--ID--camera  #t--ID--compare  #t--ID--play  #t--ID--p--PHOTO */
 const useRoute = () => {
   const read = () => location.hash.slice(1).split('--');
   const [route, setRoute] = useState(read);
@@ -132,11 +133,12 @@ export function App() {
     }
     if (draft) return <PhotoForm key="new" store={store} draft={draft} onClose={() => setDraft(null)} />;
     if (page === 'new') return <TopicForm store={store} onDraft={setDraft} />;
-    if (page === 'settings') return <Settings onChange={() => setLang(language())} />;
+    if (page === 'settings') return <Settings store={store} onChange={() => setLang(language())} />;
     if (!topic) return <Topics store={store} />;
     if (sub === 'edit') return <TopicForm store={store} topic={topic} onDraft={setDraft} />;
     if (sub === 'camera') return <Camera store={store} topic={topic} photos={photos} onDraft={setDraft} />;
     if (sub === 'compare') return <Compare topic={topic} photos={photos} />;
+    if (sub === 'play') return <Play topic={topic} photos={photos} />;
     if (photo) return <PhotoForm key={photo.id} store={store} photo={photo} onClose={() => go(`t--${topic.id}`)} />;
     return <TopicPage store={store} topic={topic} photos={photos} onDraft={setDraft} />;
   };

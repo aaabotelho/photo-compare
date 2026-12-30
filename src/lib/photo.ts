@@ -7,7 +7,7 @@ export const canvasToJpeg = (canvas: HTMLCanvasElement) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not save the picture'))), 'image/jpeg', 0.9),
   );
 
-async function decode(blob: Blob): Promise<HTMLImageElement> {
+export async function decode(blob: Blob): Promise<HTMLImageElement> {
   const url = URL.createObjectURL(blob);
   try {
     const img = new Image();

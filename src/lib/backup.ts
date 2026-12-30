@@ -29,6 +29,7 @@ export async function readBackup(file: Blob): Promise<{ topics: Topic[]; photos:
       unit: ['day', 'week', 'month'].includes(t.unit) ? t.unit : 'week',
       time: /^([01]\d|2[0-3]):[0-5]\d$/.test(t.time) ? t.time : '10:00',
       ghost: ['off', 'first', 'last'].includes(t.ghost) ? t.ghost : 'last',
+      ...(t.finished === true ? { finished: true } : {}),
       createdAt: Number(t.createdAt) || Date.now(),
     }));
   const known = new Set(topics.map((t) => t.id));

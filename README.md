@@ -4,12 +4,13 @@ Compare photos of anything over time: a plant growing, teeth moving, a stain on 
 
 **[Open the app](https://aaabotelho.github.io/photo-compare/)** · free for personal use, with public code
 
-![Topics, the camera with a ghost of the first photo, and two dates compared with a slider](docs/screenshots.png)
+![A topic with its photos, two dates compared, and the camera with a ghost of the first photo](docs/screenshots.png)
 
 - **Topics.** One for each thing you follow, with how often to take a photo.
 - **Camera with a ghost.** See your first or your last photo faintly on top, to take the new one from the same place. Or turn it off.
 - **Import** photos you already have, with the date they were taken, and line them up with your first or last photo.
-- **Compare** any two dates, with a slider or side by side. Zoom and move each photo to line them up.
+- **Compare** any two dates, with a slider or side by side. Zoom and move each photo to line them up, and share the result as one picture.
+- **Play** all photos of a topic, from the first to the last.
 - **Reminders** as a notification, or as a repeating event in Google Calendar.
 - **9 languages:** English, Catalan, Dutch, French, German, Italian, Portuguese (Portugal and Brazil) and Spanish. It follows your phone, or choose one in Settings.
 - **Private.** No account and no tracking. Photos, names and notes stay on your device. If you turn on notifications, a small server keeps only an address for sending them and a list of times.

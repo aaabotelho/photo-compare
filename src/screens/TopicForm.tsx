@@ -19,7 +19,7 @@ export function TopicForm({ store, topic, onDraft }: { store: Store; topic?: Top
     if (!name.trim()) return setError(t('nameFirst')), null;
     if (!Number.isInteger(n) || n < 1 || n > 365) return setError(t('wholeNumber')), null;
     const ok = await store.save({
-      topics: [{ id, name: name.trim(), every: n, unit, time: time || '10:00', ghost: topic?.ghost ?? 'last', remind: topic?.remind, createdAt: topic?.createdAt ?? Date.now() }],
+      topics: [{ id, name: name.trim(), every: n, unit, time: time || '10:00', ghost: topic?.ghost ?? 'last', remind: topic?.remind, finished: topic?.finished, createdAt: topic?.createdAt ?? Date.now() }],
     });
     return ok ? id : null;
   };
@@ -54,6 +54,12 @@ export function TopicForm({ store, topic, onDraft }: { store: Store; topic?: Top
         <>
           <button className="primary">{t('save')}</button>
           <p className="hint">{t('oldReminder')}</p>
+          <div className="part">
+            <p className="hint">{t('finishText')}</p>
+            <button type="button" onClick={() => void store.save({ topics: [{ ...topic, finished: !topic.finished }] }).then((ok) => ok && go(topic.finished ? `t--${topic.id}` : 'home'))}>
+              {t(topic.finished ? 'reopen' : 'finishTopic')}
+            </button>
+          </div>
           <DeleteButton
             label={t('deleteTopic')}
             question={t('deleteTopicAsk', { name: topic.name })}

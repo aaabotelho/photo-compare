@@ -51,6 +51,13 @@ export const everyText = (every: number, unit: Unit) => t(EVERY[unit][every === 
 const withUnit = (n: number, unit: Unit) => new Intl.NumberFormat(language(), { style: 'unit', unit, unitDisplay: 'long' }).formatToParts(n);
 /** "3 days", in the language of the app */
 const daysText = (n: number) => withUnit(n, 'day').map((p) => p.value).join('');
+/** "3 weeks ago", in the language of the app */
+export function agoText(when: number, now = Date.now()): string {
+  const days = Math.max(0, daysBetween(toDay(new Date(when)), toDay(new Date(now))));
+  const text = new Intl.RelativeTimeFormat(language(), { numeric: 'auto' });
+  if (days < 14) return text.format(-days, 'day');
+  return days < 60 ? text.format(-Math.round(days / 7), 'week') : text.format(-Math.round(days / 30.4), 'month');
+}
 /** Only the word: "day" for 1, "days" for 2 */
 export const unitWord = (n: number, unit: Unit) => withUnit(n, unit).find((p) => p.type === 'unit')?.value ?? unit;
 

@@ -22,7 +22,7 @@ export interface Planned {
 /** The next 30 times for each topic: the day a photo is due, then every interval after it until one is taken */
 export function plan(topics: Topic[], photos: Photo[], now = Date.now()): Planned[] {
   const all: Planned[] = [];
-  for (const topic of topics.filter((x) => x.remind)) {
+  for (const topic of topics.filter((x) => x.remind && !x.finished)) {
     const first = nextDue(topic, sortPhotos(photos.filter((p) => p.topicId === topic.id)));
     for (let step = 0, found = 0; found < AHEAD && step < 20_000; step++) {
       // Always counted from the first day, so that the 31st does not become the 28th for good

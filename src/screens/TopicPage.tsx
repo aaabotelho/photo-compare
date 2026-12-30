@@ -14,14 +14,17 @@ export function TopicPage({ store, topic, photos, onDraft }: { store: Store; top
     <>
       <Header back="#home" title={topic.name}><IconLink icon="edit" label={t('editTopic')} href={`#t--${topic.id}--edit`} /></Header>
       <p className="next">
-        <span className={state.isDue ? 'due now' : 'due'}>{state.text}</span> {everyText(topic.every, topic.unit)}
+        {topic.finished ? t('finished') : <><span className={state.isDue ? 'due now' : 'due'}>{state.text}</span> {everyText(topic.every, topic.unit)}</>}
       </p>
       <div className="stack">
-        <a className="button primary" href={`#t--${topic.id}--camera`}>{t('takePhoto')}</a>
-        <div className="row">
-          <ImportButton label={t('importPhoto')} before={async () => topic.id} onDraft={onDraft} />
-          {photos.length > 1 && <a className="button" href={`#t--${topic.id}--compare`}>{t('compare')}</a>}
-        </div>
+        {!topic.finished && <a className="button primary" href={`#t--${topic.id}--camera`}>{t('takePhoto')}</a>}
+        {photos.length > 1 && (
+          <div className="row">
+            <a className="button" href={`#t--${topic.id}--compare`}>{t('compare')}</a>
+            <a className="button" href={`#t--${topic.id}--play`}>{t('play')}</a>
+          </div>
+        )}
+        {!topic.finished && <ImportButton label={t('importPhoto')} before={async () => topic.id} onDraft={onDraft} />}
       </div>
 
       {photos.length === 0 ? (
@@ -40,7 +43,7 @@ export function TopicPage({ store, topic, photos, onDraft }: { store: Store; top
         </ul>
       )}
 
-      <Reminder store={store} topic={topic} />
+      {!topic.finished && <Reminder store={store} topic={topic} />}
     </>
   );
 }

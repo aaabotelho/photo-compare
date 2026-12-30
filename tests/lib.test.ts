@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { addInterval, dueText, nextDue } from '../src/lib/dates';
+import { needsBackup } from '../src/lib/lastBackup';
+import { addInterval, agoText, dueText, nextDue } from '../src/lib/dates';
 import { googleCalendarLink, repeatRule } from '../src/lib/reminder';
 import { plan } from '../src/lib/notify';
 import { makeBackup, readBackup } from '../src/lib/backup';
@@ -64,6 +65,7 @@ describe('notifications', () => {
   const at = (s: string) => new Date(s).getTime();
   const days = (list: ReturnType<typeof plan>) => list.slice(0, 3).map((p) => new Date(p.at).toLocaleString('sv'));
   it('are only for topics that asked for them', () => expect(plan([topic], [photo])).toEqual([]));
+  it('stop when a topic is finished', () => expect(plan([{ ...topic, remind: true, finished: true }], [photo])).toEqual([]));
   it('start on the day a photo is due, and repeat until one is taken', () => {
     const on = { ...topic, remind: true };
     expect(days(plan([on], [photo], at('2026-12-20T12:00:00')))).toEqual(['2026-12-30 10:00:00', '2027-01-13 10:00:00', '2027-01-27 10:00:00']);
@@ -78,12 +80,33 @@ describe('notifications', () => {
   });
 });
 
+describe('backup reminder', () => {
+  const day = 86_400_000;
+  const now = 1000 * day;
+  const added = (...ago: number[]) => ago.map((d, i) => ({ ...photo, id: String(i), addedAt: now - d * day }));
+  it('appears only when photos could be lost', () => {
+    expect(needsBackup(added(20, 10, 1), null, now)).toBe(true);
+    expect(needsBackup(added(5, 3, 1), null, now)).toBe(false);
+    expect(needsBackup(added(20), null, now)).toBe(false);
+    expect(needsBackup(added(90, 5), now - 40 * day, now)).toBe(true);
+    expect(needsBackup(added(90), now - 40 * day, now)).toBe(false);
+    expect(needsBackup(added(90, 5), now - 10 * day, now)).toBe(false);
+  });
+  it('says how long ago', () => {
+    expect(agoText(now - day, now)).toBe('yesterday');
+    expect(agoText(now - 61 * day, now)).toBe('2 months ago');
+  });
+});
+
 describe('backup', () => {
   it('gives back the same topics and photos', async () => {
     const back = await readBackup(await makeBackup([{ ...topic, remind: true }], [photo]));
     expect(back.topics).toEqual([topic]);
     expect(back.photos[0]).toMatchObject({ id: 'p1', takenOn: '2026-12-16', note: 'new leaf' });
     expect(await back.photos[0].blob.text()).toBe('abc');
+  });
+  it('keeps finished topics finished', async () => {
+    expect((await readBackup(await makeBackup([{ ...topic, finished: true }], []))).topics[0].finished).toBe(true);
   });
   it('refuses a file that is not a backup', async () => {
     await expect(readBackup(new Blob(['hello']))).rejects.toThrow();
