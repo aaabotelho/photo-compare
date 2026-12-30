@@ -1,5 +1,5 @@
 import { t } from './lib/i18n';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 
 export function BlobImage({ blob, alt, className, style }: { blob: Blob; alt: string; className?: string; style?: React.CSSProperties }) {
   const [url, setUrl] = useState<string>();
@@ -43,17 +43,26 @@ export function Choice<T extends string>({ label, value, options, onChange }: {
   );
 }
 
-/** Asks once more before deleting, in the page itself */
-export function DeleteButton({ label, question, onDelete }: { label: string; question: string; onDelete: () => void }) {
-  const [asking, setAsking] = useState(false);
-  if (!asking) return <button type="button" className="danger" onClick={() => setAsking(true)}>{label}</button>;
+/** A button that asks in a pop-up before it does something. `confirm` is the button that goes ahead. */
+export function ConfirmButton({ label, question, confirm, danger = false, onConfirm }: {
+  label: string; question: string; confirm: string; danger?: boolean; onConfirm: () => void;
+}) {
+  const popup = useRef<HTMLDialogElement>(null);
+  const text = useId();
+  const close = () => popup.current?.close();
   return (
-    <div className="ask">
-      <p>{question}</p>
-      <div className="row">
-        <button type="button" onClick={() => setAsking(false)}>{t('keep')}</button>
-        <button type="button" className="danger" onClick={onDelete}>{t('delete')}</button>
-      </div>
-    </div>
+    <>
+      <button type="button" className={danger ? 'danger' : undefined} onClick={() => popup.current?.showModal()}>{label}</button>
+      {/* A tap on the dialog itself, and not on what is in it, is a tap outside the box */}
+      <dialog ref={popup} aria-labelledby={text} onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
+        <div>
+          <p id={text}>{question}</p>
+          <div className="row">
+            <button type="button" autoFocus onClick={close}>{t('cancel')}</button>
+            <button type="button" className={danger ? 'danger solid' : 'primary'} onClick={() => { close(); onConfirm(); }}>{confirm}</button>
+          </div>
+        </div>
+      </dialog>
+    </>
   );
 }

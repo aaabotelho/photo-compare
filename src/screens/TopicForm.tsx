@@ -4,7 +4,7 @@ import { t } from '../lib/i18n';
 import { useState } from 'react';
 import { go, type Draft, type Store } from '../App';
 import type { Topic, Unit } from '../lib/types';
-import { DeleteButton, Header } from '../ui';
+import { ConfirmButton, Header } from '../ui';
 import { ImportButton } from './ImportButton';
 
 export function TopicForm({ store, topic, onDraft }: { store: Store; topic?: Topic; onDraft: (d: Draft) => void }) {
@@ -84,10 +84,12 @@ export function TopicForm({ store, topic, onDraft }: { store: Store; topic?: Top
               {t(topic.finished ? 'reopen' : 'finishTopic')}
             </button>
           </div>
-          <DeleteButton
+          <ConfirmButton
+            danger
+            confirm={t('delete')}
             label={t('deleteTopic')}
             question={t('deleteTopicAsk', { name: topic.name })}
-            onDelete={() => void store.save({ deleteTopics: [topic.id], deletePhotos: store.photosOf(topic.id).map((p) => p.id) }).then((ok) => ok && go('home'))}
+            onConfirm={() => void store.save({ deleteTopics: [topic.id], deletePhotos: store.photosOf(topic.id).map((p) => p.id) }).then((ok) => ok && go('home'))}
           />
         </>
       ) : (

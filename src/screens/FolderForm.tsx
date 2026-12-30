@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { go, type Store } from '../App';
 import { cleanFolder } from '../lib/folders';
 import { t } from '../lib/i18n';
-import { Header } from '../ui';
+import { ConfirmButton, Header } from '../ui';
 
 /** Rename a folder, or remove it and keep its topics */
 export function FolderForm({ store, folder }: { store: Store; folder: string }) {
@@ -33,7 +33,7 @@ export function FolderForm({ store, folder }: { store: Store; folder: string }) 
       <button className="primary">{t('save')}</button>
       <div className="part">
         <p className="hint">{t('removeFolderText')}</p>
-        <button type="button" onClick={() => void move(undefined)}>{t('removeFolder')}</button>
+        <ConfirmButton label={t('removeFolder')} question={t('removeFolderAsk', { name: folder })} confirm={t('removeFolder')} onConfirm={() => void move(undefined)} />
       </div>
     </form>
   );

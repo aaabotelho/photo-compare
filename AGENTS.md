@@ -38,6 +38,7 @@ Pick the simplest one that does what the person needs.
 - **Photos never leave the device.** Don't add accounts, analytics, or anything that sends photos, notes or topic names. The server gets only a push address and a list of times.
 - **Don't lose people's photos.** They exist only in IndexedDB (`src/lib/db.ts`). A change to what is saved must still read the old data and old backups (`src/lib/backup.ts`).
 - Every text is in `src/lib/messages.ts`, in all 9 languages, in simple everyday words. The build fails if one is missing.
+- Anything that deletes or removes asks first in a pop-up (`ConfirmButton` in `src/ui.tsx`).
 - The app must keep working offline. `public/sw.js` saves the files named in `index.html`; anything loaded later must be added there.
 - Text fields need letters of 16px or more, or iPhones zoom the page in.
 - The camera, installing and notifications need `https://` or `localhost`. On iPhone, notifications work only from the Home Screen app.

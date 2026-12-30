@@ -34,7 +34,6 @@ const en = {
   save: "Save",
   deleteTopic: "Delete topic",
   deleteTopicAsk: "Delete \"{name}\" and all its photos? This can't be undone.",
-  keep: "Keep",
   delete: "Delete",
   takeFirst: "Take first photo",
   importFirst: "Import first photo",
@@ -130,6 +129,7 @@ const en = {
   editFolder: "Edit folder",
   removeFolder: "Remove folder",
   removeFolderText: "Removing the folder keeps its topics and their photos.",
+  removeFolderAsk: "Remove the folder \"{name}\"? Its topics and photos are kept.",
 };
 export type Key = keyof typeof en;
 type Messages = Record<Key, string>;
@@ -169,7 +169,6 @@ const ca: Messages = {
   save: "Desa",
   deleteTopic: "Esborra el tema",
   deleteTopicAsk: "Vols esborrar «{name}» i totes les seves fotos? No es pot desfer.",
-  keep: "Conserva",
   delete: "Esborra",
   takeFirst: "Fes la primera foto",
   importFirst: "Importa la primera foto",
@@ -265,6 +264,7 @@ const ca: Messages = {
   editFolder: "Edita la carpeta",
   removeFolder: "Treu la carpeta",
   removeFolderText: "Si treus la carpeta, els temes i les fotos es conserven.",
+  removeFolderAsk: "Vols treure la carpeta «{name}»? Els temes i les fotos es conserven.",
 };
 
 const de: Messages = {
@@ -302,7 +302,6 @@ const de: Messages = {
   save: "Speichern",
   deleteTopic: "Thema löschen",
   deleteTopicAsk: "„{name}“ und alle Fotos dazu löschen? Das lässt sich nicht rückgängig machen.",
-  keep: "Behalten",
   delete: "Löschen",
   takeFirst: "Erstes Foto machen",
   importFirst: "Erstes Foto importieren",
@@ -398,6 +397,7 @@ const de: Messages = {
   editFolder: "Ordner bearbeiten",
   removeFolder: "Ordner entfernen",
   removeFolderText: "Wenn du den Ordner entfernst, bleiben seine Themen und Fotos erhalten.",
+  removeFolderAsk: "Ordner „{name}“ entfernen? Seine Themen und Fotos bleiben erhalten.",
 };
 
 const es: Messages = {
@@ -435,7 +435,6 @@ const es: Messages = {
   save: "Guardar",
   deleteTopic: "Borrar tema",
   deleteTopicAsk: "¿Borrar «{name}» y todas sus fotos? No se puede deshacer.",
-  keep: "Conservar",
   delete: "Borrar",
   takeFirst: "Hacer la primera foto",
   importFirst: "Importar la primera foto",
@@ -531,6 +530,7 @@ const es: Messages = {
   editFolder: "Editar carpeta",
   removeFolder: "Quitar carpeta",
   removeFolderText: "Si quitas la carpeta, sus temas y fotos se conservan.",
+  removeFolderAsk: "¿Quitar la carpeta «{name}»? Sus temas y fotos se conservan.",
 };
 
 const fr: Messages = {
@@ -568,7 +568,6 @@ const fr: Messages = {
   save: "Enregistrer",
   deleteTopic: "Supprimer le sujet",
   deleteTopicAsk: "Supprimer « {name} » et toutes ses photos ? C'est définitif.",
-  keep: "Garder",
   delete: "Supprimer",
   takeFirst: "Prendre la première photo",
   importFirst: "Importer la première photo",
@@ -664,6 +663,7 @@ const fr: Messages = {
   editFolder: "Modifier le dossier",
   removeFolder: "Retirer le dossier",
   removeFolderText: "Si vous retirez le dossier, ses sujets et leurs photos sont conservés.",
+  removeFolderAsk: "Retirer le dossier « {name} » ? Ses sujets et leurs photos sont conservés.",
 };
 
 const it: Messages = {
@@ -701,7 +701,6 @@ const it: Messages = {
   save: "Salva",
   deleteTopic: "Elimina soggetto",
   deleteTopicAsk: "Eliminare \"{name}\" e tutte le sue foto? Non si può annullare.",
-  keep: "Tieni",
   delete: "Elimina",
   takeFirst: "Scatta la prima foto",
   importFirst: "Importa la prima foto",
@@ -797,6 +796,7 @@ const it: Messages = {
   editFolder: "Modifica cartella",
   removeFolder: "Rimuovi cartella",
   removeFolderText: "Se rimuovi la cartella, i soggetti e le foto restano.",
+  removeFolderAsk: "Rimuovere la cartella \"{name}\"? I soggetti e le foto restano.",
 };
 
 const nl: Messages = {
@@ -834,7 +834,6 @@ const nl: Messages = {
   save: "Bewaren",
   deleteTopic: "Onderwerp verwijderen",
   deleteTopicAsk: "\"{name}\" en alle foto's ervan verwijderen? Dit kan niet ongedaan worden gemaakt.",
-  keep: "Behouden",
   delete: "Verwijderen",
   takeFirst: "Eerste foto maken",
   importFirst: "Eerste foto importeren",
@@ -930,6 +929,7 @@ const nl: Messages = {
   editFolder: "Map bewerken",
   removeFolder: "Map weghalen",
   removeFolderText: "Als je de map weghaalt, blijven de onderwerpen en foto's bewaard.",
+  removeFolderAsk: "Map \"{name}\" weghalen? De onderwerpen en foto's blijven bewaard.",
 };
 
 const ptBR: Messages = {
@@ -967,7 +967,6 @@ const ptBR: Messages = {
   save: "Salvar",
   deleteTopic: "Apagar tema",
   deleteTopicAsk: "Apagar \"{name}\" e todas as suas fotos? Não dá para desfazer.",
-  keep: "Manter",
   delete: "Apagar",
   takeFirst: "Tirar a primeira foto",
   importFirst: "Importar a primeira foto",
@@ -1063,6 +1062,7 @@ const ptBR: Messages = {
   editFolder: "Editar pasta",
   removeFolder: "Remover pasta",
   removeFolderText: "Se você remover a pasta, os temas e as fotos são mantidos.",
+  removeFolderAsk: "Remover a pasta \"{name}\"? Os temas e as fotos são mantidos.",
 };
 
 const ptPT: Messages = {
@@ -1100,7 +1100,6 @@ const ptPT: Messages = {
   save: "Guardar",
   deleteTopic: "Apagar tema",
   deleteTopicAsk: "Apagar \"{name}\" e todas as suas fotos? Não é possível desfazer.",
-  keep: "Manter",
   delete: "Apagar",
   takeFirst: "Tirar a primeira foto",
   importFirst: "Importar a primeira foto",
@@ -1196,6 +1195,7 @@ const ptPT: Messages = {
   editFolder: "Editar pasta",
   removeFolder: "Remover pasta",
   removeFolderText: "Se removeres a pasta, os temas e as fotos mantêm-se.",
+  removeFolderAsk: "Remover a pasta \"{name}\"? Os temas e as fotos mantêm-se.",
 };
 
 export const messages = { en, ca, de, es, fr, it, nl, 'pt-BR': ptBR, 'pt-PT': ptPT };

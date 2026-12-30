@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { go, type Draft, type Store } from '../App';
 import { showDay, today } from '../lib/dates';
 import type { Photo } from '../lib/types';
-import { BlobImage, DeleteButton, Header } from '../ui';
+import { BlobImage, ConfirmButton, Header } from '../ui';
 
 /** Check a new photo before keeping it, or change the date and note of a saved one */
 export function PhotoForm({ store, draft, photo, onClose }: { store: Store; draft?: Draft; photo?: Photo; onClose: () => void }) {
@@ -40,7 +40,7 @@ export function PhotoForm({ store, draft, photo, onClose }: { store: Store; draf
       </label>
       <button className="primary" disabled={saving}>{photo ? t('save') : t('keepPhoto')}</button>
       {photo ? (
-        <DeleteButton label={t('deletePhoto')} question={t('deletePhotoAsk')} onDelete={() => void store.save({ deletePhotos: [photo.id] }).then((ok) => ok && onClose())} />
+        <ConfirmButton danger confirm={t('delete')} label={t('deletePhoto')} question={t('deletePhotoAsk')} onConfirm={() => void store.save({ deletePhotos: [photo.id] }).then((ok) => ok && onClose())} />
       ) : (
         <button type="button" onClick={onClose}>{t('discard')}</button>
       )}
