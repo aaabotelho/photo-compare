@@ -29,6 +29,7 @@ export async function readBackup(file: Blob): Promise<{ topics: Topic[]; photos:
       unit: ['day', 'week', 'month'].includes(t.unit) ? t.unit : 'week',
       time: /^([01]\d|2[0-3]):[0-5]\d$/.test(t.time) ? t.time : '10:00',
       ghost: ['off', 'first', 'last'].includes(t.ghost) ? t.ghost : 'last',
+      ...(typeof t.folder === 'string' && t.folder.trim() ? { folder: t.folder.trim().slice(0, 40) } : {}),
       ...(t.finished === true ? { finished: true } : {}),
       createdAt: Number(t.createdAt) || Date.now(),
     }));

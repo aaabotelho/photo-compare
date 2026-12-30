@@ -115,3 +115,11 @@ form, .stack, .camera, .align, .compare { grid-template-columns: minmax(0, 1fr);
 .notice { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; padding: 12px 14px; border-radius: 12px; background: var(--late-bg); color: var(--late); font-size: 15px; text-decoration: none; }
 .notice strong { flex: none; max-width: 50%; text-align: right; text-decoration: underline; }
 section .topics { margin-bottom: 0; }
+.folder { border-bottom: 1px solid var(--line); }
+.folder ul { padding: 0 0 8px 20px; }
+.folder li:last-child a { border-bottom: 0; }
+.folder .topics a.icon, .topics .folder .icon { display: grid; padding: 0; border: 0; }
+.fold { justify-content: flex-start; gap: 12px; min-height: 56px; padding: 8px 0; border: 0; background: none; text-align: left; font-size: 17px; }
+.fold small { display: inline; margin-left: 4px; font-weight: 400; }
+.arrow { flex: none; width: 9px; height: 9px; margin: 0 2px 0 3px; border: solid var(--quiet); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+[aria-expanded='true'] > .arrow { transform: rotate(45deg); }

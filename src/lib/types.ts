@@ -4,6 +4,8 @@ export type Ghost = 'off' | 'first' | 'last';
 export interface Topic {
   id: string;
   name: string;
+  /** Name of the folder it is in, if any */
+  folder?: string;
   /** How often to take a photo: every `every` `unit`s */
   every: number;
   unit: Unit;

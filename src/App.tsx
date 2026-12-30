@@ -5,6 +5,7 @@ import { loadAll, write } from './lib/db';
 import { sortPhotos } from './lib/dates';
 import type { Photo, Topic } from './lib/types';
 import { Topics } from './screens/Topics';
+import { FolderForm } from './screens/FolderForm';
 import { Settings } from './screens/Settings';
 import { TopicForm } from './screens/TopicForm';
 import { TopicPage } from './screens/TopicPage';
@@ -29,7 +30,7 @@ export interface Store {
   save: (change: Parameters<typeof write>[0]) => Promise<boolean>;
 }
 
-/** Addresses: #home  #settings  #new  #t--ID  #t--ID--edit  #t--ID--camera  #t--ID--compare  #t--ID--play  #t--ID--p--PHOTO */
+/** Addresses: #home  #settings  #new  #f--ID (the folder of that topic)  #t--ID  #t--ID--edit  #t--ID--camera  #t--ID--compare  #t--ID--play  #t--ID--p--PHOTO */
 const useRoute = () => {
   const read = () => location.hash.slice(1).split('--');
   const [route, setRoute] = useState(read);
@@ -134,6 +135,8 @@ export function App() {
     if (draft) return <PhotoForm key="new" store={store} draft={draft} onClose={() => setDraft(null)} />;
     if (page === 'new') return <TopicForm store={store} onDraft={setDraft} />;
     if (page === 'settings') return <Settings store={store} onChange={() => setLang(language())} />;
+    const folder = page === 'f' ? store.topics.find((x) => x.id === id)?.folder : undefined;
+    if (folder) return <FolderForm key={folder} store={store} folder={folder} />;
     if (!topic) return <Topics store={store} />;
     if (sub === 'edit') return <TopicForm store={store} topic={topic} onDraft={setDraft} />;
     if (sub === 'camera') return <Camera store={store} topic={topic} photos={photos} onDraft={setDraft} />;

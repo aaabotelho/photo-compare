@@ -122,6 +122,14 @@ const en = {
   reopen: "Open topic again",
   lastBackup: "Last backup: {when}",
   noBackup: "Your photos have no backup yet.",
+  folder: "Folder (optional)",
+  noFolder: "No folder",
+  newFolder: "New folder…",
+  folderName: "Folder name",
+  folderExample: "Plants",
+  editFolder: "Edit folder",
+  removeFolder: "Remove folder",
+  removeFolderText: "Removing the folder keeps its topics and their photos.",
 };
 export type Key = keyof typeof en;
 type Messages = Record<Key, string>;
@@ -249,6 +257,14 @@ const ca: Messages = {
   reopen: "Torna a obrir el tema",
   lastBackup: "Última còpia: {when}",
   noBackup: "Les teves fotos encara no tenen còpia.",
+  folder: "Carpeta (opcional)",
+  noFolder: "Sense carpeta",
+  newFolder: "Carpeta nova…",
+  folderName: "Nom de la carpeta",
+  folderExample: "Plantes",
+  editFolder: "Edita la carpeta",
+  removeFolder: "Treu la carpeta",
+  removeFolderText: "Si treus la carpeta, els temes i les fotos es conserven.",
 };
 
 const de: Messages = {
@@ -374,6 +390,14 @@ const de: Messages = {
   reopen: "Thema wieder öffnen",
   lastBackup: "Letzte Sicherung: {when}",
   noBackup: "Deine Fotos sind noch nicht gesichert.",
+  folder: "Ordner (optional)",
+  noFolder: "Kein Ordner",
+  newFolder: "Neuer Ordner…",
+  folderName: "Name des Ordners",
+  folderExample: "Pflanzen",
+  editFolder: "Ordner bearbeiten",
+  removeFolder: "Ordner entfernen",
+  removeFolderText: "Wenn du den Ordner entfernst, bleiben seine Themen und Fotos erhalten.",
 };
 
 const es: Messages = {
@@ -499,6 +523,14 @@ const es: Messages = {
   reopen: "Volver a abrir el tema",
   lastBackup: "Última copia: {when}",
   noBackup: "Tus fotos aún no tienen copia.",
+  folder: "Carpeta (opcional)",
+  noFolder: "Sin carpeta",
+  newFolder: "Nueva carpeta…",
+  folderName: "Nombre de la carpeta",
+  folderExample: "Plantas",
+  editFolder: "Editar carpeta",
+  removeFolder: "Quitar carpeta",
+  removeFolderText: "Si quitas la carpeta, sus temas y fotos se conservan.",
 };
 
 const fr: Messages = {
@@ -624,6 +656,14 @@ const fr: Messages = {
   reopen: "Rouvrir le sujet",
   lastBackup: "Dernière sauvegarde : {when}",
   noBackup: "Vos photos n'ont pas encore de sauvegarde.",
+  folder: "Dossier (facultatif)",
+  noFolder: "Aucun dossier",
+  newFolder: "Nouveau dossier…",
+  folderName: "Nom du dossier",
+  folderExample: "Plantes",
+  editFolder: "Modifier le dossier",
+  removeFolder: "Retirer le dossier",
+  removeFolderText: "Si vous retirez le dossier, ses sujets et leurs photos sont conservés.",
 };
 
 const it: Messages = {
@@ -749,6 +789,14 @@ const it: Messages = {
   reopen: "Riapri soggetto",
   lastBackup: "Ultimo backup: {when}",
   noBackup: "Le tue foto non hanno ancora un backup.",
+  folder: "Cartella (facoltativa)",
+  noFolder: "Nessuna cartella",
+  newFolder: "Nuova cartella…",
+  folderName: "Nome della cartella",
+  folderExample: "Piante",
+  editFolder: "Modifica cartella",
+  removeFolder: "Rimuovi cartella",
+  removeFolderText: "Se rimuovi la cartella, i soggetti e le foto restano.",
 };
 
 const nl: Messages = {
@@ -874,6 +922,14 @@ const nl: Messages = {
   reopen: "Onderwerp weer openen",
   lastBackup: "Laatste back-up: {when}",
   noBackup: "Je foto's hebben nog geen back-up.",
+  folder: "Map (optioneel)",
+  noFolder: "Geen map",
+  newFolder: "Nieuwe map…",
+  folderName: "Naam van de map",
+  folderExample: "Planten",
+  editFolder: "Map bewerken",
+  removeFolder: "Map weghalen",
+  removeFolderText: "Als je de map weghaalt, blijven de onderwerpen en foto's bewaard.",
 };
 
 const ptBR: Messages = {
@@ -999,6 +1055,14 @@ const ptBR: Messages = {
   reopen: "Reabrir tema",
   lastBackup: "Último backup: {when}",
   noBackup: "Suas fotos ainda não têm backup.",
+  folder: "Pasta (opcional)",
+  noFolder: "Sem pasta",
+  newFolder: "Nova pasta…",
+  folderName: "Nome da pasta",
+  folderExample: "Plantas",
+  editFolder: "Editar pasta",
+  removeFolder: "Remover pasta",
+  removeFolderText: "Se você remover a pasta, os temas e as fotos são mantidos.",
 };
 
 const ptPT: Messages = {
@@ -1124,6 +1188,14 @@ const ptPT: Messages = {
   reopen: "Reabrir tema",
   lastBackup: "Última cópia: {when}",
   noBackup: "As tuas fotos ainda não têm cópia.",
+  folder: "Pasta (opcional)",
+  noFolder: "Sem pasta",
+  newFolder: "Nova pasta…",
+  folderName: "Nome da pasta",
+  folderExample: "Plantas",
+  editFolder: "Editar pasta",
+  removeFolder: "Remover pasta",
+  removeFolderText: "Se removeres a pasta, os temas e as fotos mantêm-se.",
 };
 
 export const messages = { en, ca, de, es, fr, it, nl, 'pt-BR': ptBR, 'pt-PT': ptPT };

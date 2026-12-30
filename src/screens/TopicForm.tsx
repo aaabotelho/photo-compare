@@ -1,4 +1,5 @@
 import { unitWord } from '../lib/dates';
+import { cleanFolder, folderNames } from '../lib/folders';
 import { t } from '../lib/i18n';
 import { useState } from 'react';
 import { go, type Draft, type Store } from '../App';
@@ -11,6 +12,8 @@ export function TopicForm({ store, topic, onDraft }: { store: Store; topic?: Top
   const [every, setEvery] = useState(String(topic?.every ?? 2));
   const [unit, setUnit] = useState<Unit>(topic?.unit ?? 'week');
   const [time, setTime] = useState(topic?.time ?? '10:00');
+  const [folder, setFolder] = useState(topic?.folder ?? '');
+  const [newFolder, setNewFolder] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [id] = useState(() => topic?.id ?? crypto.randomUUID());
 
@@ -19,7 +22,7 @@ export function TopicForm({ store, topic, onDraft }: { store: Store; topic?: Top
     if (!name.trim()) return setError(t('nameFirst')), null;
     if (!Number.isInteger(n) || n < 1 || n > 365) return setError(t('wholeNumber')), null;
     const ok = await store.save({
-      topics: [{ id, name: name.trim(), every: n, unit, time: time || '10:00', ghost: topic?.ghost ?? 'last', remind: topic?.remind, finished: topic?.finished, createdAt: topic?.createdAt ?? Date.now() }],
+      topics: [{ id, name: name.trim(), folder: cleanFolder(newFolder ?? folder, store.topics), every: n, unit, time: time || '10:00', ghost: topic?.ghost ?? 'last', remind: topic?.remind, finished: topic?.finished, createdAt: topic?.createdAt ?? Date.now() }],
     });
     return ok ? id : null;
   };
@@ -36,6 +39,27 @@ export function TopicForm({ store, topic, onDraft }: { store: Store; topic?: Top
         {t('whatComparing')}
         <input value={name} onChange={(e) => { setName(e.target.value); setError(''); }} placeholder={t('nameExample')} maxLength={60} />
       </label>
+      <label>
+        {t('folder')}
+        <select
+          value={newFolder === null ? `=${folder}` : 'new'}
+          onChange={(e) => {
+            if (e.target.value === 'new') return setNewFolder('');
+            setNewFolder(null);
+            setFolder(e.target.value.slice(1));
+          }}
+        >
+          <option value="=">{t('noFolder')}</option>
+          {folderNames(store.topics).map((f) => <option key={f} value={`=${f}`}>{f}</option>)}
+          <option value="new">{t('newFolder')}</option>
+        </select>
+      </label>
+      {newFolder !== null && (
+        <label>
+          {t('folderName')}
+          <input value={newFolder} maxLength={40} placeholder={t('folderExample')} onChange={(e) => setNewFolder(e.target.value)} />
+        </label>
+      )}
       <fieldset>
         <legend>{t('howOften')}</legend>
         <div className="row">

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { cleanFolder, folderNames } from '../src/lib/folders';
 import { needsBackup } from '../src/lib/lastBackup';
 import { addInterval, agoText, dueText, nextDue } from '../src/lib/dates';
 import { googleCalendarLink, repeatRule } from '../src/lib/reminder';
@@ -78,6 +79,17 @@ describe('notifications', () => {
     const monthly = { ...topic, remind: true, every: 1, unit: 'month' as const };
     expect(days(plan([monthly], [{ ...photo, takenOn: '2026-12-31' }], at('2027-01-01T00:00:00')))).toEqual(['2027-01-31 10:00:00', '2027-02-28 10:00:00', '2027-03-31 10:00:00']);
   });
+});
+
+describe('folders', () => {
+  const inFolder = (folder?: string) => ({ ...topic, folder });
+  it('are listed once, in order', () => expect(folderNames([inFolder('Teeth'), inFolder(), inFolder('Plants'), inFolder('Teeth')])).toEqual(['Plants', 'Teeth']));
+  it('are not doubled by capitals or spaces', () => {
+    expect(cleanFolder(' plants ', [inFolder('Plants')])).toBe('Plants');
+    expect(cleanFolder('Hair', [inFolder('Plants')])).toBe('Hair');
+    expect(cleanFolder('  ', [])).toBeUndefined();
+  });
+  it('are in the backup', async () => expect((await readBackup(await makeBackup([inFolder('Plants')], []))).topics[0].folder).toBe('Plants'));
 });
 
 describe('backup reminder', () => {

@@ -6,7 +6,7 @@ Compare photos of anything over time: a plant growing, teeth moving, a stain on 
 
 ![A topic with its photos, two dates compared, and the camera with a ghost of the first photo](docs/screenshots.png)
 
-- **Topics.** One for each thing you follow, with how often to take a photo.
+- **Topics.** One for each thing you follow, with how often to take a photo. Group them in folders, such as Plants or Hair.
 - **Camera with a ghost.** See your first or your last photo faintly on top, to take the new one from the same place. Or turn it off.
 - **Import** photos you already have, with the date they were taken, and line them up with your first or last photo.
 - **Compare** any two dates, with a slider or side by side. Zoom and move each photo to line them up, and share the result as one picture.
