@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 import { useState } from 'react';
 import { go, type Draft, type Store } from '../App';
 import { showDay, today } from '../lib/dates';
@@ -27,21 +28,21 @@ export function PhotoForm({ store, draft, photo, onClose }: { store: Store; draf
 
   return (
     <form onSubmit={(e) => { e.preventDefault(); void save(); }}>
-      <Header back={photo ? `#t--${photo.topicId}` : undefined} title={photo ? showDay(photo.takenOn) : 'Keep this photo?'} />
-      <BlobImage blob={source.blob} alt="The photo" className="full" />
+      <Header back={photo ? `#t--${photo.topicId}` : undefined} title={photo ? showDay(photo.takenOn) : t('keepAsk')} />
+      <BlobImage blob={source.blob} alt={t('thePhoto')} className="full" />
       <label>
-        Date
+        {t('date')}
         <input type="date" value={takenOn} max={today()} onChange={(e) => setTakenOn(e.target.value)} />
       </label>
       <label>
-        Note (optional)
-        <input value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} placeholder="New leaf, aligner 8, repainted…" />
+        {t('note')}
+        <input value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} placeholder={t('noteExample')} />
       </label>
-      <button className="primary" disabled={saving}>{photo ? 'Save' : 'Keep photo'}</button>
+      <button className="primary" disabled={saving}>{photo ? t('save') : t('keepPhoto')}</button>
       {photo ? (
-        <DeleteButton label="Delete photo" question="Delete this photo? This can't be undone." onDelete={() => void store.save({ deletePhotos: [photo.id] }).then((ok) => ok && onClose())} />
+        <DeleteButton label={t('deletePhoto')} question={t('deletePhotoAsk')} onDelete={() => void store.save({ deletePhotos: [photo.id] }).then((ok) => ok && onClose())} />
       ) : (
-        <button type="button" onClick={onClose}>Discard</button>
+        <button type="button" onClick={onClose}>{t('discard')}</button>
       )}
     </form>
   );

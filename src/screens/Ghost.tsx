@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 import { useState } from 'react';
 import type { Store } from '../App';
 import type { Ghost, Photo, Topic } from '../lib/types';
@@ -20,12 +21,12 @@ export function GhostPicker({ ghost, photos }: { ghost: ReturnType<typeof useGho
   return (
     <>
       <Choice
-        label="Photo to line up with" value={ghost.choice} onChange={ghost.choose}
-        options={[{ value: 'off', label: 'No ghost' }, { value: 'first', label: 'First photo' }, { value: 'last', label: 'Last photo' }]}
+        label={t('lineUpWith')} value={ghost.choice} onChange={ghost.choose}
+        options={[{ value: 'off', label: t('noGhost') }, { value: 'first', label: t('firstPhoto') }, { value: 'last', label: t('lastPhoto') }]}
       />
       {ghost.guide && (
         <label className="strength">
-          Ghost strength
+          {t('ghostStrength')}
           <input type="range" min={10} max={80} value={ghost.strength} onChange={(e) => ghost.setStrength(Number(e.target.value))} />
         </label>
       )}

@@ -1,3 +1,5 @@
+import { unitWord } from '../lib/dates';
+import { t } from '../lib/i18n';
 import { useState } from 'react';
 import { go, type Draft, type Store } from '../App';
 import type { Topic, Unit } from '../lib/types';
@@ -14,8 +16,8 @@ export function TopicForm({ store, topic, onDraft }: { store: Store; topic?: Top
 
   const save = async (): Promise<string | null> => {
     const n = Number(every);
-    if (!name.trim()) return setError('Give it a name first.'), null;
-    if (!Number.isInteger(n) || n < 1 || n > 365) return setError('"How often" needs a whole number from 1 to 365.'), null;
+    if (!name.trim()) return setError(t('nameFirst')), null;
+    if (!Number.isInteger(n) || n < 1 || n > 365) return setError(t('wholeNumber')), null;
     const ok = await store.save({
       topics: [{ id, name: name.trim(), every: n, unit, time: time || '10:00', ghost: topic?.ghost ?? 'last', createdAt: topic?.createdAt ?? Date.now() }],
     });
@@ -29,43 +31,40 @@ export function TopicForm({ store, topic, onDraft }: { store: Store; topic?: Top
         void save().then((saved) => saved && go(topic ? `t--${saved}` : `t--${saved}--camera`));
       }}
     >
-      <Header back={topic ? `#t--${topic.id}` : '#home'} title={topic ? 'Edit topic' : 'New topic'} />
+      <Header back={topic ? `#t--${topic.id}` : '#home'} title={topic ? t('editTopic') : t('newTopic')} />
       <label>
-        What are you comparing?
-        <input value={name} onChange={(e) => { setName(e.target.value); setError(''); }} placeholder="Monstera" maxLength={60} />
+        {t('whatComparing')}
+        <input value={name} onChange={(e) => { setName(e.target.value); setError(''); }} placeholder={t('nameExample')} maxLength={60} />
       </label>
       <fieldset>
-        <legend>How often?</legend>
+        <legend>{t('howOften')}</legend>
         <div className="row">
-          <span>Every</span>
-          <input className="short" type="number" inputMode="numeric" min={1} max={365} value={every} aria-label="Number" onChange={(e) => { setEvery(e.target.value); setError(''); }} />
-          <select value={unit} aria-label="Days, weeks or months" onChange={(e) => setUnit(e.target.value as Unit)}>
-            <option value="day">{every === '1' ? 'day' : 'days'}</option>
-            <option value="week">{every === '1' ? 'week' : 'weeks'}</option>
-            <option value="month">{every === '1' ? 'month' : 'months'}</option>
+          <input className="short" type="number" inputMode="numeric" min={1} max={365} value={every} aria-label={t('number')} onChange={(e) => { setEvery(e.target.value); setError(''); }} />
+          <select value={unit} aria-label={t('unit')} onChange={(e) => setUnit(e.target.value as Unit)}>
+            {(['day', 'week', 'month'] as const).map((u) => <option key={u} value={u}>{unitWord(Number(every) || 1, u)}</option>)}
           </select>
         </div>
       </fieldset>
       <label>
-        Reminder time
+        {t('reminderTime')}
         <input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
       </label>
       {error && <p className="error" role="alert">{error}</p>}
       {topic ? (
         <>
-          <button className="primary">Save</button>
-          <p className="hint">Changed how often or the time? Delete the old reminder in your calendar and add it again.</p>
+          <button className="primary">{t('save')}</button>
+          <p className="hint">{t('oldReminder')}</p>
           <DeleteButton
-            label="Delete topic"
-            question={`Delete "${topic.name}" and all its photos? This can't be undone.`}
+            label={t('deleteTopic')}
+            question={t('deleteTopicAsk', { name: topic.name })}
             onDelete={() => void store.save({ deleteTopics: [topic.id], deletePhotos: store.photosOf(topic.id).map((p) => p.id) }).then((ok) => ok && go('home'))}
           />
         </>
       ) : (
         <>
-          <button className="primary">Take first photo</button>
+          <button className="primary">{t('takeFirst')}</button>
           <ImportButton
-            label="Import first photo"
+            label={t('importFirst')}
             onDraft={(d) => { go(`t--${d.topicId}`); onDraft(d); }}
             before={save}
           />

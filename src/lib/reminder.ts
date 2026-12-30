@@ -1,3 +1,4 @@
+import { t } from './i18n';
 import type { Topic } from './types';
 import { addInterval, toDay } from './dates';
 
@@ -40,11 +41,11 @@ export function calendarFile(topic: Topic, start: string, appUrl: string): strin
     `DTSTART:${stamp(start, topic.time)}`,
     `DTEND:${endOf(start, topic.time)}`,
     `RRULE:${repeatRule(topic, start)}`,
-    `SUMMARY:${esc(`Take a photo: ${topic.name}`)}`,
+    `SUMMARY:${esc(t('eventTitle', { name: topic.name }))}`,
     `DESCRIPTION:${esc(appUrl)}`,
     'BEGIN:VALARM',
     'ACTION:DISPLAY',
-    `DESCRIPTION:${esc(`Take a photo: ${topic.name}`)}`,
+    `DESCRIPTION:${esc(t('eventTitle', { name: topic.name }))}`,
     'TRIGGER:PT0M',
     'END:VALARM',
     'END:VEVENT',
@@ -56,7 +57,7 @@ export function calendarFile(topic: Topic, start: string, appUrl: string): strin
 export const googleCalendarLink = (topic: Topic, start: string, appUrl: string) =>
   `https://calendar.google.com/calendar/render?${new URLSearchParams({
     action: 'TEMPLATE',
-    text: `Take a photo: ${topic.name}`,
+    text: t('eventTitle', { name: topic.name }),
     dates: `${stamp(start, topic.time)}/${endOf(start, topic.time)}`,
     recur: `RRULE:${repeatRule(topic, start)}`,
     details: appUrl,

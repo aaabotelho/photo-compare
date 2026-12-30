@@ -3,10 +3,35 @@ import { addInterval, dueText, nextDue } from '../src/lib/dates';
 import { calendarFile, calendarRoute, firstReminder, googleCalendarLink, repeatRule } from '../src/lib/reminder';
 import { makeBackup, readBackup } from '../src/lib/backup';
 import { exifDay } from '../src/lib/photo';
+import { pickLanguage, setLanguage, t } from '../src/lib/i18n';
+import { messages } from '../src/lib/messages';
 import type { Photo, Topic } from '../src/lib/types';
 
 const topic: Topic = { id: 't1', name: 'Monstera, big', every: 2, unit: 'week', time: '10:00', ghost: 'last', createdAt: 1 };
 const photo: Photo = { id: 'p1', topicId: 't1', takenOn: '2026-12-16', addedAt: 1, note: 'new leaf', blob: new Blob(['abc'], { type: 'image/jpeg' }) };
+
+describe('languages', () => {
+  it('follows the phone, or uses English', () => {
+    expect(pickLanguage(['es-ES', 'en'])).toBe('es');
+    expect(pickLanguage(['pt-BR'])).toBe('pt-BR');
+    expect(pickLanguage(['pt'])).toBe('pt-PT');
+    expect(pickLanguage(['ja-JP', 'fr-CA'])).toBe('fr');
+    expect(pickLanguage(['ja-JP'])).toBe('en');
+  });
+  it('keeps every {value} in every language', () => {
+    const values = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join();
+    for (const texts of Object.values(messages)) {
+      for (const [key, text] of Object.entries(texts)) expect(values(text), key).toBe(values(messages.en[key as keyof typeof messages.en]));
+    }
+  });
+  it('writes days and dates in the chosen language', () => {
+    setLanguage('es');
+    expect(dueText('2027-01-02', '2026-12-30').text).toBe('Dentro de 3 días');
+    expect(dueText('2026-12-29', '2026-12-30').text).toBe('1 día de retraso');
+    expect(t('settings')).toBe('Ajustes');
+    setLanguage('en');
+  });
+});
 
 describe('dates', () => {
   it('adds intervals, also over short months and years', () => {

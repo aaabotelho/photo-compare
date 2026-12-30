@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 import { useRef, useState } from 'react';
 import type { Draft } from '../App';
 import { readImport } from '../lib/photo';
@@ -28,7 +29,7 @@ export function ImportButton({ label, before, onDraft, camera = false }: {
           if (file) void choose(file);
         }}
       />
-      {failed && <p className="error" role="alert">This photo could not be opened. Try a JPG or PNG.</p>}
+      {failed && <p className="error" role="alert">{t('badPhoto')}</p>}
     </>
   );
 }

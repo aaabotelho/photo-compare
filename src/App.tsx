@@ -1,8 +1,10 @@
+import { language, t } from './lib/i18n';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { loadAll, write } from './lib/db';
 import { sortPhotos } from './lib/dates';
 import type { Photo, Topic } from './lib/types';
 import { Topics } from './screens/Topics';
+import { Settings } from './screens/Settings';
 import { TopicForm } from './screens/TopicForm';
 import { TopicPage } from './screens/TopicPage';
 import { Align } from './screens/Align';
@@ -25,7 +27,7 @@ export interface Store {
   save: (change: Parameters<typeof write>[0]) => Promise<boolean>;
 }
 
-/** Addresses: #home  #new  #t--ID  #t--ID--edit  #t--ID--camera  #t--ID--compare  #t--ID--p--PHOTO */
+/** Addresses: #home  #settings  #new  #t--ID  #t--ID--edit  #t--ID--camera  #t--ID--compare  #t--ID--p--PHOTO */
 const useRoute = () => {
   const read = () => location.hash.slice(1).split('--');
   const [route, setRoute] = useState(read);
@@ -48,12 +50,17 @@ export function App() {
   const [data, setData] = useState<{ topics: Topic[]; photos: Photo[] } | null>(null);
   const [error, setError] = useState('');
   const [draft, setDraft] = useState<Draft | null>(null);
+  const [lang, setLang] = useState(language);
   const [page, id, sub, photoId] = useRoute();
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   useEffect(() => {
     loadAll().then(setData, () => {
       setData({ topics: [], photos: [] });
-      setError('This browser does not let the app save photos. Try without private browsing.');
+      setError(t('cannotSave'));
     });
   }, []);
 
@@ -66,7 +73,7 @@ export function App() {
       void navigator.storage?.persist?.();
       return true;
     } catch {
-      setError('Not saved. The phone may be out of space.');
+      setError(t('notSaved'));
       return false;
     }
   }, []);
@@ -101,6 +108,7 @@ export function App() {
     }
     if (draft) return <PhotoForm key="new" store={store} draft={draft} onClose={() => setDraft(null)} />;
     if (page === 'new') return <TopicForm store={store} onDraft={setDraft} />;
+    if (page === 'settings') return <Settings onChange={() => setLang(language())} />;
     if (!topic) return <Topics store={store} />;
     if (sub === 'edit') return <TopicForm store={store} topic={topic} onDraft={setDraft} />;
     if (sub === 'camera') return <Camera store={store} topic={topic} photos={photos} onDraft={setDraft} />;

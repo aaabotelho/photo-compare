@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 import type { Draft } from '../App';
 import { dueText, everyText, nextDue, showDay } from '../lib/dates';
 import type { Photo, Topic } from '../lib/types';
@@ -11,26 +12,26 @@ export function TopicPage({ topic, photos, onDraft }: { topic: Topic; photos: Ph
 
   return (
     <>
-      <Header back="#home" title={topic.name}><a className="edit" href={`#t--${topic.id}--edit`}>Edit</a></Header>
+      <Header back="#home" title={topic.name}><a className="edit" href={`#t--${topic.id}--edit`}>{t('edit')}</a></Header>
       <p className="next">
         <span className={state.isDue ? 'due now' : 'due'}>{state.text}</span> {everyText(topic.every, topic.unit)}
       </p>
       <div className="stack">
-        <a className="button primary" href={`#t--${topic.id}--camera`}>Take photo</a>
+        <a className="button primary" href={`#t--${topic.id}--camera`}>{t('takePhoto')}</a>
         <div className="row">
-          <ImportButton label="Import photo" before={async () => topic.id} onDraft={onDraft} />
-          {photos.length > 1 && <a className="button" href={`#t--${topic.id}--compare`}>Compare</a>}
+          <ImportButton label={t('importPhoto')} before={async () => topic.id} onDraft={onDraft} />
+          {photos.length > 1 && <a className="button" href={`#t--${topic.id}--compare`}>{t('compare')}</a>}
         </div>
       </div>
 
       {photos.length === 0 ? (
-        <p className="empty">No photos yet. The first one is what you compare the others with.</p>
+        <p className="empty">{t('noPhotos')}</p>
       ) : (
         <ul className="grid">
           {[...photos].reverse().map((p) => (
             <li key={p.id}>
               <a href={`#t--${topic.id}--p--${p.id}`}>
-                <BlobImage blob={p.blob} alt={`Photo of ${showDay(p.takenOn)}`} />
+                <BlobImage blob={p.blob} alt={t('photoOf', { date: showDay(p.takenOn) })} />
                 <span>{showDay(p.takenOn)}</span>
                 {p.note && <small>{p.note}</small>}
               </a>

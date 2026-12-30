@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 import { useState } from 'react';
 import { everyText, showDay } from '../lib/dates';
 import { download } from '../lib/photo';
@@ -24,7 +25,7 @@ export function Reminder({ topic, due }: { topic: Topic; due: string }) {
       setTimeout(() => URL.revokeObjectURL(url), 60_000);
       return;
     }
-    if (apple) setMessage('Save it to Files. Then open the Files app, tap "reminder" and choose Add All.');
+    if (apple) setMessage(t('filesHint'));
     if (route === 'share' && navigator.canShare?.({ files: [file] })) {
       try {
         return await navigator.share({ files: [file] });
@@ -37,11 +38,11 @@ export function Reminder({ topic, due }: { topic: Topic; due: string }) {
 
   return (
     <section>
-      <h2>Reminder</h2>
-      <p>Add a repeating event to your calendar: {everyText(topic.every, topic.unit).toLowerCase()} at {topic.time}, from {showDay(start)}. Your phone then reminds you, even with the app closed.</p>
+      <h2>{t('reminder')}</h2>
+      <p>{t('reminderText', { every: everyText(topic.every, topic.unit), time: topic.time, date: showDay(start) })}</p>
       <div className="row">
         <a className="button" target="_blank" rel="noreferrer" href={googleCalendarLink(topic, start, appUrl)}>Google Calendar</a>
-        <button type="button" onClick={() => void addFile()}>{apple ? 'Apple Calendar' : 'Calendar file'}</button>
+        <button type="button" onClick={() => void addFile()}>{apple ? 'Apple Calendar' : t('calendarFile')}</button>
       </div>
       <p aria-live="polite">{message}</p>
     </section>

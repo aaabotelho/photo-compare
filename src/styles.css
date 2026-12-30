@@ -98,3 +98,7 @@ small { display: block; color: var(--quiet); font-size: 14px; }
 .selected { position: absolute; top: 0; bottom: 0; box-shadow: inset 0 0 0 3px #7fd1b0; pointer-events: none; }
 .divider { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
 .align .frame { max-height: 52vh; width: min(100%, calc(52vh * .75)); margin: 0 auto; }
+/* Long words (German) move to a second line instead of widening the page */
+form, .stack, .camera, .align, .compare { grid-template-columns: minmax(0, 1fr); }
+.align .row { flex-wrap: wrap; }
+.align .row button { flex: 1 1 auto; width: auto; }

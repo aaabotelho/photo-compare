@@ -11,6 +11,7 @@ Compare photos of anything over time: a plant growing, teeth moving, a stain on 
 - **Import** photos you already have, with the date they were taken, and line them up with your first or last photo.
 - **Compare** any two dates, with a slider or side by side. Zoom and move each photo to line them up.
 - **Reminders** as a repeating event in your phone's calendar.
+- **9 languages:** English, Catalan, Dutch, French, German, Italian, Portuguese (Portugal and Brazil) and Spanish. It follows your phone, or choose one in Settings.
 - **Private.** No account, no server, no tracking. Photos stay on your device.
 - **Backup** in one .zip file, with your photos as normal .jpg files.
 
@@ -41,6 +42,10 @@ The camera only works on `localhost` or an `https://` address.
 ## Publish your own copy
 
 Fork this repository, then in **Settings → Pages** choose **GitHub Actions** as the source. Every change on `main` is tested and published (`.github/workflows/publish.yml`).
+
+## Add or correct a language
+
+All texts are in `src/lib/messages.ts`. For a new language, copy the English list there, translate it, and add the language to `src/lib/i18n.ts`. `npm run build` tells you if a text is missing.
 
 ## Where things are
 

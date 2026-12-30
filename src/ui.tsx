@@ -1,3 +1,4 @@
+import { t } from './lib/i18n';
 import { useEffect, useState, type ReactNode } from 'react';
 
 export function BlobImage({ blob, alt, className, style }: { blob: Blob; alt: string; className?: string; style?: React.CSSProperties }) {
@@ -12,7 +13,7 @@ export function BlobImage({ blob, alt, className, style }: { blob: Blob; alt: st
 
 export const Header = ({ back, title, children }: { back?: string; title: string; children?: ReactNode }) => (
   <header>
-    {back !== undefined && <a className="back" href={back} aria-label="Back">‹</a>}
+    {back !== undefined && <a className="back" href={back} aria-label={t('back')}>‹</a>}
     <h1>{title}</h1>
     {children}
   </header>
@@ -38,8 +39,8 @@ export function DeleteButton({ label, question, onDelete }: { label: string; que
     <div className="ask">
       <p>{question}</p>
       <div className="row">
-        <button type="button" onClick={() => setAsking(false)}>Keep</button>
-        <button type="button" className="danger" onClick={onDelete}>Delete</button>
+        <button type="button" onClick={() => setAsking(false)}>{t('keep')}</button>
+        <button type="button" className="danger" onClick={onDelete}>{t('delete')}</button>
       </div>
     </div>
   );

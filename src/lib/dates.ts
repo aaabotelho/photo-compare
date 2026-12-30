@@ -1,3 +1,4 @@
+import { language, locale, t } from './i18n';
 import type { Photo, Topic, Unit } from './types';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -35,17 +36,22 @@ export const nextDue = (topic: Topic, photos: Photo[]) => {
 
 export function dueText(due: string, now = today()): { text: string; isDue: boolean } {
   const days = daysBetween(now, due);
-  if (days === 0) return { text: 'Due today', isDue: true };
-  if (days < 0) return { text: days === -1 ? '1 day late' : `${-days} days late`, isDue: true };
-  return { text: days === 1 ? 'Tomorrow' : `In ${days} days`, isDue: false };
+  if (days === 0) return { text: t('dueToday'), isDue: true };
+  if (days < 0) return { text: t('late', { days: daysText(-days) }), isDue: true };
+  const text = new Intl.RelativeTimeFormat(language(), { numeric: 'auto' }).format(days, 'day');
+  return { text: text.charAt(0).toLocaleUpperCase(language()) + text.slice(1), isDue: false };
 }
 
 export const showDay = (day: string) =>
-  fromDay(day).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  fromDay(day).toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' });
 
-export const everyText = (every: number, unit: Unit) => (every === 1 ? `Every ${unit}` : `Every ${every} ${unit}s`);
+const EVERY = { day: ['everyDay', 'everyDays'], week: ['everyWeek', 'everyWeeks'], month: ['everyMonth', 'everyMonths'] } as const;
+export const everyText = (every: number, unit: Unit) => t(EVERY[unit][every === 1 ? 0 : 1], { n: every });
 
-export function apartText(a: string, b: string): string {
-  const days = Math.abs(daysBetween(a, b));
-  return days === 1 ? '1 day apart' : `${days} days apart`;
-}
+const withUnit = (n: number, unit: Unit) => new Intl.NumberFormat(language(), { style: 'unit', unit, unitDisplay: 'long' }).formatToParts(n);
+/** "3 days", in the language of the app */
+const daysText = (n: number) => withUnit(n, 'day').map((p) => p.value).join('');
+/** Only the word: "day" for 1, "days" for 2 */
+export const unitWord = (n: number, unit: Unit) => withUnit(n, unit).find((p) => p.type === 'unit')?.value ?? unit;
+
+export const apartText = (a: string, b: string) => t('apart', { days: daysText(Math.abs(daysBetween(a, b))) });

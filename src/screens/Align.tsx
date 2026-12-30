@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 import { useState } from 'react';
 import type { Store } from '../App';
 import { showDay } from '../lib/dates';
@@ -33,25 +34,25 @@ export function Align({ store, topic, photos, blob, onDone, onCancel }: {
 
   return (
     <div className="align">
-      <Header title="Line it up" />
+      <Header title={t('lineUp')} />
       <div className="frame">
-        <BlobImage blob={blob} alt="The imported photo" style={{ transform: `${viewTransform(view)} rotate(${turn}deg)` }} />
+        <BlobImage blob={blob} alt={t('importedPhoto')} style={{ transform: `${viewTransform(view)} rotate(${turn}deg)` }} />
         {ghost.guide && <BlobImage blob={ghost.guide.blob} alt="" className="ghost" style={{ opacity: ghost.strength / 100 }} />}
-        <PanZoom view={view} onChange={setView} clamp={clamp} label="Move and zoom the imported photo" />
+        <PanZoom view={view} onChange={setView} clamp={clamp} label={t('moveImported')} />
         {ghost.guide && <span className="tag">{showDay(ghost.guide.takenOn)}</span>}
       </div>
-      <p className="hint">Drag and pinch your photo until it matches the ghost.</p>
+      <p className="hint">{t('dragHint')}</p>
       <GhostPicker ghost={ghost} photos={photos} />
       <label className="strength">
-        Turn
+        {t('turn')}
         <input type="range" min={-20} max={20} step={0.5} value={turn} onChange={(e) => setTurn(Number(e.target.value))} />
       </label>
-      {state === 'failed' && <p className="error" role="alert">The photo could not be saved like this. Try "Skip".</p>}
-      <button type="button" className="primary" disabled={state === 'working'} onClick={() => void use()}>Use this position</button>
+      {state === 'failed' && <p className="error" role="alert">{t('cropFailed')}</p>}
+      <button type="button" className="primary" disabled={state === 'working'} onClick={() => void use()}>{t('usePosition')}</button>
       <div className="row">
-        <button type="button" onClick={() => onDone(blob)}>Skip</button>
-        <button type="button" onClick={() => { setView(START_VIEW); setTurn(0); }}>Reset</button>
-        <button type="button" onClick={onCancel}>Cancel</button>
+        <button type="button" onClick={() => onDone(blob)}>{t('skip')}</button>
+        <button type="button" onClick={() => { setView(START_VIEW); setTurn(0); }}>{t('reset')}</button>
+        <button type="button" onClick={onCancel}>{t('cancel')}</button>
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { isOne, t } from '../lib/i18n';
 import { useRef, useState } from 'react';
 import type { Store } from '../App';
 import { dueText, everyText, nextDue, today } from '../lib/dates';
@@ -17,31 +18,31 @@ export function Topics({ store }: { store: Store }) {
     .sort((a, b) => a.due.localeCompare(b.due));
 
   const backup = async () => {
-    setMessage('Preparing the backup…');
+    setMessage(t('backupPreparing'));
     try {
       download(await makeBackup(store.topics, store.photos), `photo-compare-${today()}.zip`);
-      setMessage('Backup ready. Keep the file somewhere outside this phone.');
+      setMessage(t('backupReady'));
     } catch {
-      setMessage('The backup could not be made.');
+      setMessage(t('backupFailed'));
     }
   };
 
   const restore = async (file: File) => {
     try {
       const found = await readBackup(file);
-      if (await store.save(found)) setMessage(`Restored: ${found.topics.length} topics and ${found.photos.length} photos.`);
+      if (await store.save(found)) setMessage(t('restored', { topics: found.topics.length, photos: found.photos.length }));
     } catch {
-      setMessage('This file is not a Photo Compare backup.');
+      setMessage(t('notBackup'));
     }
   };
 
   return (
     <>
-      <Header title="Photo Compare" />
+      <Header title="Photo Compare"><a className="edit" href="#settings">{t('settings')}</a></Header>
       {items.length === 0 && (
         <div className="empty">
-          <h2>What do you want to see change?</h2>
-          <p>A plant, your teeth, a stain on the ceiling. Take a photo now, then the same one every few days or weeks, and compare any two dates.</p>
+          <h2>{t('emptyTitle')}</h2>
+          <p>{t('emptyText')}</p>
         </div>
       )}
       <ul className="topics">
@@ -54,7 +55,7 @@ export function Topics({ store }: { store: Store }) {
                 <span className="thumb">{last && <BlobImage blob={last.blob} alt="" />}</span>
                 <span className="grow">
                   <strong>{topic.name}</strong>
-                  <small>{photos.length === 1 ? '1 photo' : `${photos.length} photos`} · {everyText(topic.every, topic.unit).toLowerCase()}</small>
+                  <small>{t(isOne(photos.length) ? 'photoOne' : 'photoMany', { n: photos.length })} · {everyText(topic.every, topic.unit)}</small>
                 </span>
                 <span className={state.isDue ? 'due now' : 'due'}>{state.text}</span>
               </a>
@@ -62,17 +63,17 @@ export function Topics({ store }: { store: Store }) {
           );
         })}
       </ul>
-      <a className="button primary" href="#new">Add topic</a>
+      <a className="button primary" href="#new">{t('addTopic')}</a>
 
       <section className="backup">
-        <h2>Backup</h2>
-        <p>Your photos are only on this device. If you delete the app or clear the browser, they are gone, so save a backup now and then.</p>
+        <h2>{t('backup')}</h2>
+        <p>{t('backupText')}</p>
         <div className="row">
-          <button type="button" onClick={backup} disabled={store.topics.length === 0}>Save backup</button>
-          <button type="button" onClick={() => restoreInput.current?.click()}>Restore backup</button>
+          <button type="button" onClick={backup} disabled={store.topics.length === 0}>{t('saveBackup')}</button>
+          <button type="button" onClick={() => restoreInput.current?.click()}>{t('restoreBackup')}</button>
         </div>
         <input
-          ref={restoreInput} type="file" accept=".zip,application/zip" hidden aria-label="Backup file"
+          ref={restoreInput} type="file" accept=".zip,application/zip" hidden aria-label={t('restoreBackup')}
           onChange={(e) => {
             const file = e.target.files?.[0];
             e.target.value = '';

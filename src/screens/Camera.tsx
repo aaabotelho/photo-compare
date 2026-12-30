@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Draft, Store } from '../App';
 import { showDay, today } from '../lib/dates';
@@ -31,7 +32,7 @@ export function Camera({ store, topic, photos, onDraft }: { store: Store; topic:
           audio: false,
           video: { facingMode: facing, width: { ideal: 2560 }, height: { ideal: 1920 }, aspectRatio: { ideal: 4 / 3 } },
         });
-        if (gone) return got.getTracks().forEach((t) => t.stop());
+        if (gone) return got.getTracks().forEach((track) => track.stop());
         stream = got;
         video.current!.srcObject = got;
         await video.current!.play();
@@ -42,7 +43,7 @@ export function Camera({ store, topic, photos, onDraft }: { store: Store; topic:
     })();
     return () => {
       gone = true;
-      stream?.getTracks().forEach((t) => t.stop());
+      stream?.getTracks().forEach((track) => track.stop());
     };
   }, [facing]);
 
@@ -75,10 +76,10 @@ export function Camera({ store, topic, photos, onDraft }: { store: Store; topic:
       <>
         <Header back={`#t--${topic.id}`} title={topic.name} />
         <div className="empty">
-          <h2>The camera can't be opened here</h2>
-          <p>Allow the camera for this app in your phone's settings, then come back. Or use the phone's own camera and line the photo up afterwards.</p>
+          <h2>{t('noCamera')}</h2>
+          <p>{t('noCameraText')}</p>
         </div>
-        <ImportButton camera label="Use the phone's camera" before={async () => topic.id} onDraft={onDraft} />
+        <ImportButton camera label={t('phoneCamera')} before={async () => topic.id} onDraft={onDraft} />
       </>
     );
   }
@@ -97,11 +98,11 @@ export function Camera({ store, topic, photos, onDraft }: { store: Store; topic:
       <GhostPicker ghost={ghost} photos={photos} />
 
       <div className="controls">
-        <button type="button" aria-pressed={timer} onClick={() => setTimer(!timer)}>Timer 3 s</button>
-        <button type="button" className="shutter" aria-label="Take photo" disabled={status !== 'ready' || count > 0} onClick={() => (timer ? setCount(3) : void shoot())} />
+        <button type="button" aria-pressed={timer} onClick={() => setTimer(!timer)}>{t('timer')}</button>
+        <button type="button" className="shutter" aria-label={t('takePhoto')} disabled={status !== 'ready' || count > 0} onClick={() => (timer ? setCount(3) : void shoot())} />
         <span className="column">
-          <button type="button" aria-pressed={grid} onClick={() => setGrid(!grid)}>Grid</button>
-          <button type="button" onClick={() => setFacing(facing === 'user' ? 'environment' : 'user')}>Flip</button>
+          <button type="button" aria-pressed={grid} onClick={() => setGrid(!grid)}>{t('grid')}</button>
+          <button type="button" onClick={() => setFacing(facing === 'user' ? 'environment' : 'user')}>{t('flip')}</button>
         </span>
       </div>
     </div>
