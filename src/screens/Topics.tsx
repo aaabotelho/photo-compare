@@ -4,7 +4,7 @@ import type { Store } from '../App';
 import { dueText, everyText, nextDue, today } from '../lib/dates';
 import { makeBackup, readBackup } from '../lib/backup';
 import { download } from '../lib/photo';
-import { BlobImage, Header } from '../ui';
+import { BlobImage, Header, IconLink } from '../ui';
 
 export function Topics({ store }: { store: Store }) {
   const restoreInput = useRef<HTMLInputElement>(null);
@@ -38,7 +38,7 @@ export function Topics({ store }: { store: Store }) {
 
   return (
     <>
-      <Header title="Photo Compare"><a className="edit" href="#settings">{t('settings')}</a></Header>
+      <Header title="Photo Compare"><IconLink icon="settings" label={t('settings')} href="#settings" /></Header>
       {items.length === 0 && (
         <div className="empty">
           <h2>{t('emptyTitle')}</h2>

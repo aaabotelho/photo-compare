@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { addInterval, dueText, nextDue } from '../src/lib/dates';
-import { firstReminder, googleCalendarLink, repeatRule } from '../src/lib/reminder';
+import { googleCalendarLink, repeatRule } from '../src/lib/reminder';
 import { plan } from '../src/lib/notify';
 import { makeBackup, readBackup } from '../src/lib/backup';
 import { exifDay } from '../src/lib/photo';
@@ -49,11 +49,6 @@ describe('dates', () => {
 });
 
 describe('reminders', () => {
-  it('never starts in the past', () => {
-    expect(firstReminder(topic, '2026-12-01', new Date('2026-12-30T09:00:00'))).toBe('2026-12-30');
-    expect(firstReminder(topic, '2026-12-01', new Date('2026-12-30T11:00:00'))).toBe('2026-12-31');
-    expect(firstReminder(topic, '2027-01-05', new Date('2026-12-30T11:00:00'))).toBe('2027-01-05');
-  });
   it('writes the repeat rule and does not skip short months', () => {
     expect(repeatRule(topic, '2026-12-30')).toBe('FREQ=WEEKLY;INTERVAL=2');
     expect(repeatRule({ ...topic, every: 1, unit: 'month' }, '2026-12-30')).toBe('FREQ=MONTHLY;INTERVAL=1;BYMONTHDAY=28,29,30;BYSETPOS=-1');
@@ -73,6 +68,9 @@ describe('notifications', () => {
     const on = { ...topic, remind: true };
     expect(days(plan([on], [photo], at('2026-12-20T12:00:00')))).toEqual(['2026-12-30 10:00:00', '2027-01-13 10:00:00', '2027-01-27 10:00:00']);
     expect(days(plan([on], [photo], at('2026-12-30T10:00:00')))[0]).toBe('2027-01-13 10:00:00');
+  });
+  it('never start in the past, also when a photo is very late', () => {
+    expect(days(plan([{ ...topic, remind: true }], [{ ...photo, takenOn: '2026-10-02' }], at('2026-12-30T11:00:00')))[0]).toBe('2027-01-08 10:00:00');
   });
   it('keep the day of the month after a short month', () => {
     const monthly = { ...topic, remind: true, every: 1, unit: 'month' as const };

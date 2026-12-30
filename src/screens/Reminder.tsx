@@ -1,15 +1,16 @@
 import { useState } from 'react';
 import type { Store } from '../App';
-import { everyText, showDay } from '../lib/dates';
+import { everyText, showDay, toDay } from '../lib/dates';
 import { t } from '../lib/i18n';
 import { allowed, askPermission, plan, support, syncReminders } from '../lib/notify';
-import { firstReminder, googleCalendarLink } from '../lib/reminder';
+import { googleCalendarLink } from '../lib/reminder';
 import type { Topic } from '../lib/types';
 
-export function Reminder({ store, topic, due }: { store: Store; topic: Topic; due: string }) {
+export function Reminder({ store, topic }: { store: Store; topic: Topic }) {
   const [message, setMessage] = useState('');
   const [working, setWorking] = useState(false);
-  const start = firstReminder(topic, due);
+  // The day of the next notification, and also the first day in Google Calendar
+  const start = toDay(new Date(plan([{ ...topic, remind: true }], store.photos)[0].at));
   const canNotify = support();
   const on = Boolean(topic.remind) && allowed();
 
@@ -29,7 +30,6 @@ export function Reminder({ store, topic, due }: { store: Store; topic: Topic; du
     void store.save({ topics: [{ ...topic, remind: false }] });
   };
 
-  const next = on ? plan([topic], store.photos)[0] : undefined;
   return (
     <section>
       <h2>{t('reminder')}</h2>
@@ -44,7 +44,7 @@ export function Reminder({ store, topic, due }: { store: Store; topic: Topic; du
       ))}
       {canNotify === 'install' && <p>{t('installFirst')}</p>}
       <p className="error" aria-live="polite">{message}</p>
-      {!next && <a className="button" target="_blank" rel="noreferrer" href={googleCalendarLink(topic, start, location.href.split('#')[0])}>{t('addGoogle')}</a>}
+      {!on && <a className="button" target="_blank" rel="noreferrer" href={googleCalendarLink(topic, start, location.href.split('#')[0])}>{t('addGoogle')}</a>}
     </section>
   );
 }

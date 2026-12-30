@@ -25,7 +25,8 @@ section { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line)
 section p, .hint, .empty p { color: var(--quiet); font-size: 15px; }
 header { display: flex; align-items: center; gap: 4px; min-height: 48px; margin-bottom: 12px; }
 .back { font-size: 34px; line-height: 40px; width: 44px; height: 44px; margin-left: -14px; text-align: center; text-decoration: none; }
-.edit { padding: 10px 0 10px 12px; color: var(--green); }
+.icon { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; flex: none; color: var(--green); }
+.icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 button, .button { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-weight: 600; text-decoration: none; text-align: center; cursor: pointer; }
 .primary { background: var(--green); border-color: var(--green); color: var(--on-green); }

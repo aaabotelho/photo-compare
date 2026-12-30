@@ -2,7 +2,7 @@ import { t } from '../lib/i18n';
 import type { Draft, Store } from '../App';
 import { dueText, everyText, nextDue, showDay } from '../lib/dates';
 import type { Photo, Topic } from '../lib/types';
-import { BlobImage, Header } from '../ui';
+import { BlobImage, Header, IconLink } from '../ui';
 import { ImportButton } from './ImportButton';
 import { Reminder } from './Reminder';
 
@@ -12,7 +12,7 @@ export function TopicPage({ store, topic, photos, onDraft }: { store: Store; top
 
   return (
     <>
-      <Header back="#home" title={topic.name}><a className="edit" href={`#t--${topic.id}--edit`}>{t('edit')}</a></Header>
+      <Header back="#home" title={topic.name}><IconLink icon="edit" label={t('editTopic')} href={`#t--${topic.id}--edit`} /></Header>
       <p className="next">
         <span className={state.isDue ? 'due now' : 'due'}>{state.text}</span> {everyText(topic.every, topic.unit)}
       </p>
@@ -40,7 +40,7 @@ export function TopicPage({ store, topic, photos, onDraft }: { store: Store; top
         </ul>
       )}
 
-      <Reminder store={store} topic={topic} due={due} />
+      <Reminder store={store} topic={topic} />
     </>
   );
 }

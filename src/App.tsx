@@ -65,6 +65,11 @@ export function App() {
     });
   }, []);
 
+  // A new screen starts at the top, also when the address stays the same
+  useEffect(() => {
+    scrollTo(0, 0);
+  }, [draft]);
+
   // After every change, and when the phone is back online, the reminders are worked out again
   useEffect(() => {
     if (!data) return;

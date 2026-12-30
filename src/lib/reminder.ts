@@ -1,14 +1,6 @@
 import { t } from './i18n';
 import type { Topic } from './types';
-import { addInterval, toDay } from './dates';
-
-/** First reminder: the day the next photo is due, or the next time that hour comes if that has passed */
-export function firstReminder(topic: Topic, due: string, now = new Date()): string {
-  const today = toDay(now);
-  if (due > today) return due;
-  const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-  return topic.time > time ? today : addInterval(today, 1, 'day');
-}
+import { toDay } from './dates';
 
 export function repeatRule(topic: Topic, start: string): string {
   const freq = { day: 'DAILY', week: 'WEEKLY', month: 'MONTHLY' }[topic.unit];

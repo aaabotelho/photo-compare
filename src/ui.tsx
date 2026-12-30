@@ -19,6 +19,18 @@ export const Header = ({ back, title, children }: { back?: string; title: string
   </header>
 );
 
+const ICONS = {
+  settings: 'M10.1 5.1L10.4 2.5L13.6 2.5L13.9 5.1L15.5 5.7L17.5 4.2L19.8 6.5L18.3 8.5L18.9 10.1L21.5 10.4L21.5 13.6L18.9 13.9L18.3 15.5L19.8 17.5L17.5 19.8L15.5 18.3L13.9 18.9L13.6 21.5L10.4 21.5L10.1 18.9L8.5 18.3L6.5 19.8L4.2 17.5L5.7 15.5L5.1 13.9L2.5 13.6L2.5 10.4L5.1 10.1L5.7 8.5L4.2 6.5L6.5 4.2L8.5 5.7ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z',
+  edit: 'M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4ZM13.5 6.5l4 4',
+};
+
+/** A link shown as an icon. `label` is what screen readers say. */
+export const IconLink = ({ icon, label, href }: { icon: keyof typeof ICONS; label: string; href: string }) => (
+  <a className="icon" href={href} aria-label={label} title={label}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[icon]} /></svg>
+  </a>
+);
+
 export function Choice<T extends string>({ label, value, options, onChange }: {
   label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void;
 }) {
