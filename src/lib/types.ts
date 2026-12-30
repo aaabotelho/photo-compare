@@ -1,0 +1,25 @@
+export type Unit = 'day' | 'week' | 'month';
+export type Ghost = 'off' | 'first' | 'last';
+
+export interface Topic {
+  id: string;
+  name: string;
+  /** How often to take a photo: every `every` `unit`s */
+  every: number;
+  unit: Unit;
+  /** Time of the calendar reminder, HH:MM */
+  time: string;
+  /** Which photo the camera shows faintly on top of the live picture */
+  ghost: Ghost;
+  createdAt: number;
+}
+
+export interface Photo {
+  id: string;
+  topicId: string;
+  /** Day the photo was taken, YYYY-MM-DD */
+  takenOn: string;
+  addedAt: number;
+  note: string;
+  blob: Blob;
+}
